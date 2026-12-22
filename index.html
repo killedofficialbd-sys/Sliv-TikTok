@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101010">
+  <title>Private Video — 18+</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101010;
+      --panel: #1b1b1b;
+      --panel-2: #242424;
+      --text: #f5f5f5;
+      --muted: #a4a4a4;
+      --accent: #ff7a18;
+      --accent-2: #ff9a42;
+      --line: #303030;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #252019 0, var(--bg) 42rem);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px clamp(16px, 4vw, 48px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 15, 15, .88);
+    }
+    .brand { font-size: 21px; font-weight: 850; letter-spacing: -.6px; }
+    .brand span { color: var(--accent); }
+    .pill {
+      border: 1px solid #70401f;
+      background: #291a10;
+      color: #ffb36f;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    main { width: min(1180px, calc(100% - 32px)); margin: 38px auto 70px; }
+    .intro { margin-bottom: 26px; }
+    h1 { margin: 0 0 7px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+    .sub { margin: 0; color: var(--muted); }
+    .notice {
+      margin: 20px 0 26px;
+      padding: 12px 15px;
+      border: 1px solid #493522;
+      border-radius: 12px;
+      background: #211910;
+      color: #e6c6a7;
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--panel);
+      box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    }
+    .video-wrap { position: relative; background: #050505; aspect-ratio: 16/9; }
+    video { display: block; width: 100%; height: 100%; object-fit: contain; background: #050505; }
+    .watermark {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      pointer-events: none;
+      max-width: calc(100% - 20px);
+      color: rgba(255,255,255,.78);
+      background: rgba(0,0,0,.48);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-shadow: 0 1px 3px #000;
+      overflow-wrap: anywhere;
+    }
+    .card-info { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 15px; }
+    .card h2 { margin: 0; font-size: 15px; font-weight: 750; }
+    .file { color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .empty {
+      display: none;
+      padding: 20px;
+      color: #ffbd8b;
+      text-align: center;
+      font-size: 13px;
+    }
+    footer { margin-top: 30px; color: #777; font-size: 12px; text-align: center; }
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(0,0,0,.94);
+      backdrop-filter: blur(12px);
+    }
+    .gate-box {
+      width: min(470px, 100%);
+      padding: 30px;
+      border: 1px solid #383838;
+      border-radius: 18px;
+      background: #191919;
+      box-shadow: 0 25px 90px rgba(0,0,0,.55);
+      text-align: center;
+    }
+    .age { display: inline-grid; place-items: center; width: 66px; height: 66px; margin-bottom: 15px; border: 2px solid var(--accent); border-radius: 50%; color: var(--accent); font-size: 24px; font-weight: 900; }
+    .gate h1 { font-size: 27px; margin-bottom: 10px; }
+    .gate p { color: var(--muted); font-size: 14px; }
+    .checkline { display: flex; align-items: flex-start; gap: 10px; margin: 22px 0; text-align: left; color: #ddd; font-size: 13px; }
+    .checkline input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+    button {
+      width: 100%; border: 0; border-radius: 10px; padding: 13px 18px;
+      background: var(--accent); color: #17110c; font-size: 15px; font-weight: 850; cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    button:hover { background: var(--accent-2); transform: translateY(-1px); }
+    button:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .gate-small { margin-top: 14px; color: #777; font-size: 11px; }
+    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { main { margin-top: 26px; } .grid { grid-template-columns: 1fr; gap: 15px; } .gate-box { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PRIVATE<span>VIDEO</span></div>
+    <div class="pill">18+ ONLY</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Видеотека</h1>
+      <p class="sub">Личная галерея видеоматериалов</p>
+    </section>
+
+    <div class="notice">
+      By Active: по вопросам – @Active_Mlbb TG
+    </div>
+
+    <section class="grid" id="videoGrid" aria-label="Список видео"></section>
+    <footer>PRIVATE VIDEO · 18+ · Только просмотр в интерфейсе сайта</footer>
+  </main>
+
+  <section class="gate" id="ageGate" aria-modal="true" role="dialog" aria-labelledby="gateTitle">
+    <div class="gate-box">
+      <div class="age">18+</div>
+      <h1 id="gateTitle">Подтверждение возраста</h1>
+      <p>Для просмотра этой галереи необходимо подтвердить возраст.</p>
+      <label class="checkline">
+        <input id="consentCheck" type="checkbox">
+        <span>Мне исполнилось 18 лет.</span>
+      </label>
+      <p style="margin:18px 0 6px;text-align:left;color:#ddd;font-size:13px">Метка зрителя будет показана поверх видео:</p>
+      <div id="viewerCodePreview" style="padding:10px;border:1px solid #383838;border-radius:8px;background:#111;color:#ffb36f;font:700 13px ui-monospace,monospace">Зритель: создаётся…</div>
+      <button id="confirmBtn" type="button" disabled style="margin-top:16px">Подтвердить и открыть</button>
+      <div class="gate-small">Нажимая кнопку, ты подтверждаешь оба условия.</div>
+    </div>
+  </section>
+
+  <script>
+    // Меняй названия здесь. Файлы 1.mp4 ... 8.mp4 положи рядом с index.html.
+    const videos = [
+      { title: "Видео 1", file: "1.mp4" },
+      { title: "Видео 2", file: "2.mp4" },
+      { title: "Видео 3", file: "3.mp4" },
+      { title: "Видео 4", file: "4.mp4" },
+      { title: "Видео 5", file: "5.mp4" },
+      { title: "Видео 6", file: "6.mp4" },
+      { title: "Видео 7", file: "7.mp4" },
+      { title: "Видео 8", file: "8.mp4" }
+    ];
+
+    // Персональный код создаётся локально для этой вкладки и не отправляется на сервер.
+    const viewerCode = "RV-" + Array.from(crypto.getRandomValues(new Uint8Array(4)))
+      .map(value => value.toString(16).padStart(2, "0")).join("").toUpperCase();
+    document.getElementById("viewerCodePreview").textContent = `Зритель: ${viewerCode}`;
+
+    const grid = document.getElementById("videoGrid");
+    videos.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const wrap = document.createElement("div");
+      wrap.className = "video-wrap";
+
+      const player = document.createElement("video");
+      player.controls = true;
+      player.preload = "metadata";
+      player.playsInline = true;
+      player.disablePictureInPicture = true;
+      player.setAttribute("controlsList", "nodownload noplaybackrate");
+
+      const source = document.createElement("source");
+      source.src = item.file;
+      source.type = "video/mp4";
+      player.appendChild(source);
+
+      const watermark = document.createElement("div");
+      watermark.className = "watermark";
+      watermark.textContent = `PRIVATE VIDEO · ${viewerCode}`;
+      watermark.setAttribute("aria-label", `Персональный водяной знак: ${viewerCode}`);
+      wrap.append(player, watermark);
+
+      const info = document.createElement("div");
+      info.className = "card-info";
+      const title = document.createElement("h2");
+      title.textContent = item.title;
+      const filename = document.createElement("span");
+      filename.className = "file";
+      filename.textContent = item.file;
+      info.append(title, filename);
+
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = `Файл ${item.file} не найден. Добавь его рядом с index.html.`;
+      player.addEventListener("error", () => { empty.style.display = "block"; });
+
+      card.append(wrap, info, empty);
+      grid.appendChild(card);
+
+      // Убирает контекстное меню по правому клику на плеере — это лишь простое затруднение.
+      player.addEventListener("contextmenu", event => event.preventDefault());
+    });
+
+    const check = document.getElementById("consentCheck");
+    const button = document.getElementById("confirmBtn");
+    const gate = document.getElementById("ageGate");
+    check.addEventListener("change", () => { button.disabled = !check.checked; });
+    button.addEventListener("click", () => {
+      if (!check.checked) return;
+      gate.style.display = "none";
+    });
+  </script>
+</body>
+</html>
